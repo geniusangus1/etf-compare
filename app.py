@@ -5,7 +5,7 @@ from etf_config import BENCHMARK_OPTIONS, format_label, get_categorized_etfs
 from portfolio import render_portfolio_tab
 from single_view import render_single_tab
 from dca_retire import render_dca_retire_tab
-from monte_carlo import render_monte_carlo_tab
+
 
 st.set_page_config(page_title="多檔 ETF 報酬率與風險比較", page_icon="📈", layout="wide")
 st.title("📈 多檔 ETF 區間報酬率與回撤比較")
