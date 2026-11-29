@@ -60,7 +60,8 @@ if st.button("🚀 開始計算與疊圖比較", type="primary", use_container_w
 
         calc_queue = [(t, format_label(t)) for t in tickers]
         if bench_ticker and bench_ticker not in tickers:
-            bench_label = f"🏁 [基準] {bench_choice.split(' ')}"
+            bench_label = f"🏁 {bench_choice}"
+
             calc_queue.append((bench_ticker, bench_label))
         else:
             bench_label = format_label(bench_ticker) if bench_ticker else None
@@ -196,4 +197,3 @@ if st.session_state.calc_results is not None:
             st.plotly_chart(build_chart(df_roll, y_lbl, bench_label), use_container_width=True, config={"displayModeBar": False})
         else:
             st.info(f"ℹ️ 目前勾選的標的掛牌時間皆未滿 **{sel_win}**，請改選較短週期。")
-              
