@@ -94,4 +94,3 @@ def calc_period_metrics(series_close: pd.Series, display_name: str, rf_rate: flo
     }
     roi_series = (series_close / start_price - 1) * 100
     return summary_row, roi_series, drawdown_pct
-  
