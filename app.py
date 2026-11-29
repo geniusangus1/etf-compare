@@ -77,5 +77,3 @@ with tab2:
 with tab3:
     render_dca_retire_tab(all_tickers, start_date, end_date)
 
-with tab4:
-    render_monte_carlo_tab(all_tickers)
