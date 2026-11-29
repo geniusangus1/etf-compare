@@ -43,6 +43,21 @@ with col1:
 with col2:
     end_date = st.date_input("終止日期", value=today)
 
+# 先整理目前勾選的所有股號，提供給兩個分頁共用
+selected_tickers = sel_market + sel_div + sel_active
+custom_tickers = [t.strip().upper() for t in custom_tickers_input.split(",") if t.strip()]
+all_tickers = list(dict.fromkeys(selected_tickers + custom_tickers))
+bench_ticker = BENCHMARK_OPTIONS[bench_choice]
+
+tab1, tab2 = st.tabs(["📊 單檔 ETF 橫向比較", "⚖️ 投資組合權重試算"])
+
+with tab2:
+    render_portfolio_tab(all_tickers, start_date, end_date, bench_ticker, bench_choice)
+
+with tab1:
+    # 👈 把你原本從 if st.button("🚀 開始計算與疊圖比較"... 開始到檔案最底端的程式碼，整體往右縮排 4 個空白鍵放進這裡即可！
+
+
 # 3. 執行計算
 if st.button("🚀 開始計算與疊圖比較", type="primary", use_container_width=True):
     selected_tickers = sel_market + sel_div + sel_active
