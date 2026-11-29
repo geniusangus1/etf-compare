@@ -131,3 +131,33 @@ def render_portfolio_tab(tickers: list, start_date, end_date, bench_ticker, benc
         port_roll = calc_rolling_stats(full_port_series, "⭐ 我的投資組合", roll_curves_dummy)
         st.subheader("🔄 投資組合歷史滾動報酬與勝率")
         st.dataframe(pd.DataFrame([port_roll]), use_container_width=True, hide_index=True)
+        # 新增：相關係數熱力圖（檢驗成分走勢是否高度重疊）
+        if len(df_all.columns) >= 2:
+            st.divider()
+            st.subheader("🧩 成分 ETF 漲跌相關係數熱力圖（檢驗真分散 vs. 偽分散）")
+            st.caption("💡 數值介於 -1 到 +1：越接近 **+1.00（深紅）** 代表齊漲齊跌、分散效果低；越低（偏藍/白）代表走勢越互補。")
+            
+            # 依所選時間區間的每日報酬率計算相關係數
+            period_prices = df_all.loc[mask]
+            corr_matrix = period_prices.pct_change().dropna().corr()
+            labels = [format_label(c) for c in corr_matrix.columns]
+
+            fig_corr = go.Figure(data=go.Heatmap(
+                z=corr_matrix.values,
+                x=labels,
+                y=labels,
+                colorscale="RdBu_r",
+                zmin=-1, zmax=1,
+                text=np.round(corr_matrix.values, 2),
+                texttemplate="%{text:.2f}",
+                textfont={"size": 14},
+                hovertemplate="%{y} vs %{x}<br>相關係數: %{z:.2f}<extra></extra>"
+            ))
+            fig_corr.update_layout(
+                xaxis=dict(fixedrange=True),
+                yaxis=dict(fixedrange=True, autorange="reversed"),
+                margin=dict(l=10, r=10, t=20, b=10),
+                height=380
+            )
+            st.plotly_chart(fig_corr, use_container_width=True, config={"displayModeBar": False})
+
