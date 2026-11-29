@@ -54,7 +54,7 @@ def render_dca_retire_tab(tickers: list, start_date, end_date):
 
                 # 取得每月第一個交易日（模擬每月固定扣款/提領日）
                 monthly_first_dates = set(sub_s.groupby(sub_s.index.to_period("M")).head(1).index)
-                first_day = sub_s.index
+                first_day = sub_s.index[0]
 
                 shares = 0.0
                 total_cost = 0.0
