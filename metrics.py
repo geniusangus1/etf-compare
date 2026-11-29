@@ -55,10 +55,11 @@ def calc_yearly_returns(full_series: pd.Series, display_name: str) -> pd.Series:
     return pd.Series(yr_ret, name=display_name)
 
 def calc_period_metrics(series_close: pd.Series, display_name: str, rf_rate: float = 0.015):
-    start_actual_date = series_close.index
+        start_actual_date = next(iter(series_close.index))
     end_actual_date = series_close.index[-1]
-    start_price = float(series_close.iloc)
+    start_price = float(next(iter(series_close)))
     end_price = float(series_close.iloc[-1])
+
 
     roi = (end_price / start_price - 1) * 100
     holding_days = (end_actual_date - start_actual_date).days
