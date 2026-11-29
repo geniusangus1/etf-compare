@@ -55,9 +55,9 @@ def calc_yearly_returns(full_series: pd.Series, display_name: str) -> pd.Series:
     return pd.Series(yr_ret, name=display_name)
 
 def calc_period_metrics(series_close: pd.Series, display_name: str, rf_rate: float = 0.015):
-    start_actual_date = series_close.index[0]
+    start_actual_date = series_close.index
     end_actual_date = series_close.index[-1]
-    start_price = float(series_close.iloc[0])
+    start_price = float(series_close.iloc)
     end_price = float(series_close.iloc[-1])
 
     roi = (end_price / start_price - 1) * 100
@@ -79,6 +79,19 @@ def calc_period_metrics(series_close: pd.Series, display_name: str, rf_rate: flo
     max_drawdown = float(drawdown_pct.min())
     calmar = (cagr / abs(max_drawdown)) if max_drawdown < 0 else 0.0
 
+    # 計算最長套牢修復期（從前高跌落到重新創高的最長日曆天數）
+    is_new_high = (series_close == rolling_max)
+    high_dates = series_close.index[is_new_high].tolist()
+    if len(high_dates) > 0:
+        # 比較每次創新高之間的間隔，以及最後一次創高到期末（若尚未解套）的天數
+        gaps = [(high_dates[i] - high_dates[i - 1]).days for i in range(1, len(high_dates))]
+        unrecovered_gap = (end_actual_date - high_dates[-1]).days
+        max_rec_days = max(gaps + [unrecovered_gap]) if (gaps or unrecovered_gap > 0) else 0
+        still_underwater = (unrecovered_gap > 0 and unrecovered_gap == max_rec_days)
+        rec_str = f"{max_rec_days} 天{' (尚未解套)' if still_underwater else ''}"
+    else:
+        rec_str = "0 天"
+
     summary_row = {
         "標的": display_name,
         "起始日": start_actual_date.strftime("%Y-%m-%d"),
@@ -87,6 +100,7 @@ def calc_period_metrics(series_close: pd.Series, display_name: str, rf_rate: flo
         "總報酬 (%)": round(roi, 2),
         "年化 CAGR (%)": round(cagr, 2),
         "最大回撤 (%)": round(max_drawdown, 2),
+        "最長套牢期": rec_str,
         "波動度 (%)": round(ann_vol, 2),
         "夏普 Sharpe": round(sharpe, 2),
         "索提諾 Sortino": round(sortino, 2),
