@@ -50,8 +50,8 @@ def render_monte_carlo_tab(tickers: list):
         daily_growth = np.exp(drift + shocks)
 
         # 逐月推進模擬資產累積（每月約 21 個交易日投入一次定期定額）
-        paths = np.zeros((n_days + 1, n_sims))
-        paths = initial_cap
+                paths = np.full((n_days + 1, n_sims), float(initial_cap))
+
         total_invested = initial_cap
 
         for d in range(1, n_days + 1):
