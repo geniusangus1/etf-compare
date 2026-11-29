@@ -4,6 +4,7 @@ import streamlit as st
 from etf_config import BENCHMARK_OPTIONS, format_label, get_categorized_etfs
 from portfolio import render_portfolio_tab
 from single_view import render_single_tab
+from dca_retire import render_dca_retire_tab
 
 st.set_page_config(page_title="多檔 ETF 報酬率與風險比較", page_icon="📈", layout="wide")
 st.title("📈 多檔 ETF 區間報酬率與回撤比較")
@@ -45,10 +46,13 @@ custom_tickers = [t.strip().upper() for t in custom_tickers_input.split(",") if 
 all_tickers = list(dict.fromkeys(selected_tickers + custom_tickers))
 bench_ticker = BENCHMARK_OPTIONS[bench_choice]
 
-tab1, tab2 = st.tabs(["📊 單檔 ETF 橫向比較", "⚖️ 投資組合權重試算"])
+tab1, tab2, tab3 = st.tabs(["📊 單檔 ETF 橫向比較", "⚖️ 投資組合權重試算", "💰 定期定額與退休提領"])
 
 with tab1:
     render_single_tab(all_tickers, start_date, end_date, bench_ticker, bench_choice)
 
 with tab2:
     render_portfolio_tab(all_tickers, start_date, end_date, bench_ticker, bench_choice)
+
+with tab3:
+    render_dca_retire_tab(all_tickers, start_date, end_date)
