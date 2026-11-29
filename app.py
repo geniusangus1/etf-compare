@@ -66,7 +66,7 @@ custom_tickers = [t.strip().upper() for t in custom_tickers_input.split(",") if 
 all_tickers = list(dict.fromkeys(selected_tickers + custom_tickers))
 bench_ticker = BENCHMARK_OPTIONS[bench_choice]
 
-tab1, tab2, tab3 = st.tabs(["📊 單檔 ETF 橫向比較", "⚖️ 投資組合權重試算", "💰 定期定額與退休提領"])
+tab1, tab2, tab3, tab4 = st.tabs(["📊 單檔 ETF 橫向比較", "⚖️ 投資組合權重試算", "💰 定期定額與退休提領", "🔮 未來機率模擬"])
 
 with tab1:
     render_single_tab(all_tickers, start_date, end_date, bench_ticker, bench_choice)
@@ -76,3 +76,6 @@ with tab2:
 
 with tab3:
     render_dca_retire_tab(all_tickers, start_date, end_date)
+
+with tab4:
+    render_monte_carlo_tab(all_tickers)
