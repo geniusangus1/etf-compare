@@ -4,6 +4,7 @@ import plotly.graph_objects as go
 import streamlit as st
 from etf_config import BENCHMARK_OPTIONS, ROLLING_WINDOWS, format_label, get_categorized_etfs
 from metrics import calc_period_metrics, calc_rolling_stats, calc_yearly_returns, fetch_full_history
+from portfolio import render_portfolio_tab
 
 st.set_page_config(page_title="多檔 ETF 報酬率與風險比較", page_icon="📈", layout="wide")
 st.title("📈 多檔 ETF 區間報酬率與回撤比較")
