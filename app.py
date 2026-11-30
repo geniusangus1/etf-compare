@@ -23,7 +23,7 @@ with st.sidebar:
 
     st.markdown("**📌 1. 快速勾選常用 ETF**")
     sel_market = st.multiselect("📈 市值型", options=MARKET_CAP_ETFS, default=MARKET_CAP_ETFS[:1], format_func=format_label)
-    sel_div = st.multiselect("💰 高股息", options=HIGH_DIV_ETFS, default=HIGH_DIV_ETFS[:2], format_func=format_label)
+    sel_div = st.multiselect("💰 高股息", options=HIGH_DIV_ETFS, default=[], format_func=format_label)
     sel_active = st.multiselect("🎯 主動式", options=ACTIVE_ETFS, default=[], format_func=format_label)
 
     custom_tickers_input = st.text_input("✍️ 手動輸入其他股號（半形逗號隔開）", placeholder="例如：2330.TW, VOO, QQQ")
