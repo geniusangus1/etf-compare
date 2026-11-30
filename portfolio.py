@@ -132,32 +132,43 @@ def render_portfolio_tab(tickers: list, start_date, end_date, bench_ticker, benc
         st.subheader("🔄 投資組合歷史滾動報酬與勝率")
         st.dataframe(pd.DataFrame([port_roll]), use_container_width=True, hide_index=True)
         # 新增：相關係數熱力圖（檢驗成分走勢是否高度重疊）
+                # 新增：相關係數熱力圖（手機寬度最佳化版）
         if len(df_all.columns) >= 2:
             st.divider()
             st.subheader("🧩 成分 ETF 漲跌相關係數熱力圖（檢驗真分散 vs. 偽分散）")
-            st.caption("💡 數值介於 -1 到 +1：越接近 **+1.00（深紅）** 代表齊漲齊跌、分散效果低；越低（偏藍/白）代表走勢越互補。")
-            
-            # 依所選時間區間的每日報酬率計算相關係數
+            st.caption("💡 越接近 **+1.00（深紅）** 代表齊漲齊跌、分散效果低；越低（偏藍/白）代表走勢越互補。點擊格子可看完整中文名稱。")
+
             period_prices = df_all.loc[mask]
             corr_matrix = period_prices.pct_change().dropna().corr()
-            labels = [format_label(c) for c in corr_matrix.columns]
+
+            # 座標軸只放純股號（如 0050）節省手機寬度；完整中文名稱放進點擊提示框
+            short_codes = [c.replace(".TW", "").replace(".TWO", "") for c in corr_matrix.columns]
+            full_names = [format_label(c) for c in corr_matrix.columns]
+            custom_hover = [[f"{y_n} vs {x_n}" for x_n in full_names] for y_n in full_names]
+
+            n_items = len(short_codes)
+            dynamic_font = 13 if n_items <= 4 else (11 if n_items <= 6 else 9)
 
             fig_corr = go.Figure(data=go.Heatmap(
                 z=corr_matrix.values,
-                x=labels,
-                y=labels,
+                x=short_codes,
+                y=short_codes,
+                customdata=custom_hover,
                 colorscale="RdBu_r",
                 zmin=-1, zmax=1,
+                showscale=False,  # 隱藏右側色條，把寶貴寬度全留給格子
+                xgap=2, ygap=2,   # 格子間加入分隔細縫，數字不再黏在一起
                 text=np.round(corr_matrix.values, 2),
                 texttemplate="%{text:.2f}",
-                textfont={"size": 14},
-                hovertemplate="%{y} vs %{x}<br>相關係數: %{z:.2f}<extra></extra>"
+                textfont={"size": dynamic_font},
+                hovertemplate="%{customdata}<br>相關係數: %{z:.2f}<extra></extra>"
             ))
             fig_corr.update_layout(
-                xaxis=dict(fixedrange=True),
+                xaxis=dict(fixedrange=True, tickangle=0),
                 yaxis=dict(fixedrange=True, autorange="reversed"),
-                margin=dict(l=10, r=10, t=20, b=10),
-                height=380
+                margin=dict(l=5, r=5, t=15, b=15),
+                height=max(320, n_items * 55)
             )
             st.plotly_chart(fig_corr, use_container_width=True, config={"displayModeBar": False})
+
 
