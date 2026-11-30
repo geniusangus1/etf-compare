@@ -164,11 +164,12 @@ def render_portfolio_tab(tickers: list, start_date, end_date, bench_ticker, benc
                 hovertemplate="%{customdata}<br>相關係數: %{z:.2f}<extra></extra>"
             ))
             fig_corr.update_layout(
-                xaxis=dict(fixedrange=True, tickangle=0),
-                yaxis=dict(fixedrange=True, autorange="reversed"),
+                xaxis=dict(type="category", fixedrange=True, tickangle=0),
+                yaxis=dict(type="category", fixedrange=True, autorange="reversed"),
                 margin=dict(l=5, r=5, t=15, b=15),
                 height=max(320, n_items * 55)
             )
+
             st.plotly_chart(fig_corr, use_container_width=True, config={"displayModeBar": False})
 
 
