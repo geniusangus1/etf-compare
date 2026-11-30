@@ -34,8 +34,8 @@ with st.sidebar:
     today = datetime.date.today()
     quick_range = st.radio(
         "選擇預設區間",
-        ["近半年", "近一年", "今年以來", "💥 2020 疫情股災", "💥 2022 升息空頭", "💥 2024/07 日圓股災", "自訂區間"],
-        index=2
+        ["近一個月", "近一季", "近半年", "近一年", "今年以來", "💥 2020 疫情股災", "💥 2022 升息空頭", "💥 2024/07 日圓股災", "自訂區間"],
+        index=4
     )
 
     crisis_presets = {
@@ -43,7 +43,7 @@ with st.sidebar:
         "💥 2022 升息空頭": (datetime.date(2022, 1, 3), datetime.date(2023, 12, 31)),
         "💥 2024/07 日圓股災": (datetime.date(2024, 7, 11), datetime.date(2024, 12, 31)),
     }
-    range_days = {"近半年": 182, "近一年": 365}
+    range_days = {"近一個月": 30, "近一季": 90, "近半年": 182, "近一年": 365}
 
     if quick_range in crisis_presets:
         default_start, default_end = crisis_presets[quick_range]
@@ -54,6 +54,7 @@ with st.sidebar:
 
     start_date = st.date_input("起始日期", value=default_start)
     end_date = st.date_input("終止日期", value=default_end)
+
 
 # ==========================================
 # 📊 右側主畫面（三大核心功能分頁）
